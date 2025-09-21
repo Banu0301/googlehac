@@ -1,0 +1,11 @@
+flowchart TD
+User[Artisan User\n(Web/App)] -->|Auth| FE[Next.js Frontend]
+FE -->|Firestore SDK| FS[Firebase Firestore]
+FE -->|Storage SDK| ST[Cloud Storage]
+FE -->|HTTPS| API[Cloud Run - Express API]
+
+API -->|Service Account| GEM[Vertex AI - Gemini (Text)]
+API -->|Service Account| IMG[Vertex AI - Imagen (Images)]
+API -->|Service Account| TRN[Cloud Translation API]
+API <--> FS
+API <--> ST
